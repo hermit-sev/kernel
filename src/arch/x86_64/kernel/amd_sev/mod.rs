@@ -66,6 +66,10 @@ pub fn enable_sev() {
 		early_panic("SEV/SEV-SNP is not enabled!\nThis kernel was compiled with the `amd-sev` feature, so it can ONLY boot on an AMD SEV-SNP VM!")
 	}
 
+	if !sev_status.contains(SevStatusFlags::SEURE_TSC_ACTIVE) {
+		early_panic("SEV-SNP Secure TSC is not enabled!")
+	}
+
 	#[cfg(feature = "uhyve")]
 	if env::start_info().is_uhyve() && !allocations::ghcb::uhyve::init_early_ghcb() {
 		panic!("no ghcb in uhyve,sev FDT node");
